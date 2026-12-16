@@ -1,0 +1,22 @@
+{
+  "name": "acp-book-samples",
+  "private": true,
+  "type": "module",
+  "description": "『ACP 入門』のサンプル。章ごとのクライアントと、PDF レビューツール",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.118.0",
+    "@agentclientprotocol/sdk": "2.15.0",
+    "pdfjs-dist": "5.7.284"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

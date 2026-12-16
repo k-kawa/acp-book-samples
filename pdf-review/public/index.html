@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PDF レビュー</title>
+<link rel="stylesheet" href="/pdfjs/web/pdf_viewer.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="pages"></main>
+<aside>
+  <header>
+    <button id="apply">AI に直してもらう</button>
+    <button id="cancel" disabled>止める</button>
+    <button id="reset">新しいセッション</button>
+  </header>
+  <section id="status">待機中</section>
+  <section id="permission"></section>
+  <h2>未解決のコメント</h2>
+  <ol id="open"></ol>
+  <h2>解決したコメント</h2>
+  <ol id="resolved"></ol>
+  <h2>エージェントの作業</h2>
+  <ol id="log"></ol>
+</aside>
+<dialog id="compose">
+  <form method="dialog">
+    <p id="quote"></p>
+    <textarea id="comment" rows="4" placeholder="どう直してほしいか"></textarea>
+    <menu><button value="cancel">やめる</button><button value="ok">コメントする</button></menu>
+  </form>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

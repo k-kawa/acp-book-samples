@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+pdf-review/manuscript/book.pdf
+pdf-review/manuscript/reviews.jsonl
