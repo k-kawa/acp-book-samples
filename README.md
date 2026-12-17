@@ -1,40 +1,75 @@
 # acp-book-samples
 
-『Agent Client Protocol 入門』のサンプルのコードです（TypeScript、Node.js）。
+『ACP で自作アプリにコーディングエージェントを組み込む本 TypeScript で Claude Code・Codex・Gemini CLI を動かす Agent Client Protocol 入門』（川崎 孝平）のサンプルのコードです。TypeScript で書いてあり、Node.js で動きます。
 
-| 場所 | 中身 |
-| --- | --- |
-| `src/` | 章ごとの小さなクライアント（第3章〜第6章） |
-| `pdf-review/` | 第7章の PDF レビューツール |
+本に載せているコードは、このリポジトリから抜粋しています。
 
-## 必要なもの
+## 用意するもの
 
-| もの | 使うところ | 入れ方 |
-| --- | --- | --- |
-| Node.js 22 以上（npm、npx を含む） | すべて | https://nodejs.org/ |
-| Claude Code へのログイン | すべて（決まりのエージェントの Claude のアダプタが使う） | `claude` を起動してログイン。ほかのエージェントを使うときは、環境変数 `ACP_AGENT` に起動するコマンドを入れる（例：`ACP_AGENT="gemini --acp"`） |
-| [Typst](https://github.com/typst/typst) | `pdf-review/`（原稿を PDF に組む） | `brew install typst` など |
-| フォント Hiragino Mincho ProN | `pdf-review/`（原稿の `main.typ` が使う） | macOS には入っている。ほかの OS では、`main.typ` の `font` を手元にあるフォントに変える |
-| ポート 4600 が空いていること | `pdf-review/`（http://localhost:4600） | 使われているときは `PORT=4601` のように変える |
+- Node.js 22 以上
+- Claude Code へのログイン（ターミナルで `claude` を起動し、`/login` でログインします）
+- 第7章の PDF レビューツールを動かすときは、Typst の `typst` コマンド
 
-npm の依存（ACP の SDK、Claude のアダプタ、pdf.js、tsx、TypeScript）は、`npm ci` で入ります。
+サンプルは、何も指定しなければ Claude Code を ACP でつなぐ公式のアダプタ（`@agentclientprotocol/claude-agent-acp`）を起動します。アダプタは `npm ci` で一緒に入り、Claude Code と同じログインの状態を使います。
 
 ## 動かし方
 
-```
+```text
+git clone https://github.com/k-kawa/acp-book-samples.git
+cd acp-book-samples
 npm ci
-npx tsc --noEmit                # 型の確かめ
-npx tsx src/minimal-client.ts   # Claude のアダプタにつなぐ（Claude Code にログインしていること）
-npx tsx pdf-review/server.ts    # PDF レビューツール（http://localhost:4600）
+npx tsx src/minimal-client.ts "このディレクトリにあるファイルを教えて"
 ```
 
-上の「必要なもの」が揃っているかは、次で確かめられます。
+`npm install` ではなく `npm ci` を使うと、`package-lock.json` に書かれたとおりのバージョンが入り、本で確かめたバージョンと揃います。
 
+サンプルは本物のエージェントにプロンプトを送ります。使っているプランの利用枠を消費し、プロンプトの内容によっては手元のファイルが書き換えられます。消えて困るものがないディレクトリで試してください。
+
+## 章とファイルの対応
+
+| 章 | ファイル | 何をするか |
+| --- | --- | --- |
+| 第3章 | `src/raw-client.ts` | SDK を使わずに、JSON を 1 行ずつ書いて読む |
+| 第3章 | `src/acp-spy.ts` | あいだに挟まって、行き来する JSON を記録する |
+| 第4章 | `src/minimal-client.ts` | SDK で作る最小のクライアント |
+| 第4章 | `src/cancel-client.ts` | ターンをキャンセルし、`stopReason` で次の動きを決める |
+| 第4章〜第7章 | `src/agent.ts` | エージェントを起動する処理をまとめたもの |
+| 第5章 | `src/fs-client.ts`、`src/workspace.ts` | 許可の確認に答え、ファイルの読み書きを受ける |
+| 第6章 | `src/load-session.ts` | 前のセッションを再開する |
+| 第6章 | `src/restore-session.ts` | `session/load` を使えないエージェントで、残した記録から続きを始める |
+| 第6章 | `src/prompt-queue.ts` | 同じセッションへのプロンプトを 1 つずつ送る |
+| 第7章 | `pdf-review/` | PDF レビューツール |
+
+PDF レビューツールは次のように起動し、ブラウザで http://localhost:4600 を開きます。起動する前に `npx tsx pdf-review/doctor.ts` を流すと、要るものが揃っているかを確かめられます。
+
+```text
+npx tsx pdf-review/server.ts
 ```
-npm run doctor                  # Node.js、依存、typst、フォント、原稿が組めるか、ポート
-npm run doctor -- --agent       # エージェントを起動して session/new まで（ログインの確かめ）
+
+## ほかのエージェントで動かす
+
+第4章の `cancel-client.ts` と、第5章から第7章のサンプルは、起動するコマンドを環境変数 `ACP_AGENT` で変えられます。
+
+```text
+ACP_AGENT="agy acp" npx tsx src/fs-client.ts "README.md を要約して"
 ```
 
-本で確かめたバージョンは ACP v1（`protocolVersion: 1`）、`@agentclientprotocol/sdk` 2.15.0、`@agentclientprotocol/claude-agent-acp` 0.118.0 です。`npm ci` を使うと、`package-lock.json` のとおりのバージョンが入ります。
+本文と記録は Claude のアダプタで確かめたもので、ほかのエージェントでの動きまでは確かめていません。
 
-本に載せているコードは、このリポジトリから抜粋しています。
+## 確かめたバージョン
+
+- ACP の仕様 v1（`protocolVersion: 1`）
+- `@agentclientprotocol/sdk` 2.15.0
+- `@agentclientprotocol/claude-agent-acp` 0.118.0
+
+2026 年 12 月の時点で確かめています。
+
+## 誤りの報告
+
+このリポジトリの Issue で、本とサンプルの誤りの報告を受け付けています。いただいた報告は確かめたうえで、正誤表で答えます。正誤表は https://www.kkawai.net/books/acp/ に置きます。
+
+使い方の質問や、ご自分のコードについての相談には、個別にお答えしていません。あらかじめご了承ください。
+
+## ライセンス
+
+コードは MIT ライセンスで公開しています。ご自分のアプリにコピーして使っていただけます。条件は [LICENSE](LICENSE) をご覧ください。
