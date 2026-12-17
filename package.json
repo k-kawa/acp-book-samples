@@ -7,7 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "doctor": "tsx pdf-review/doctor.ts"
   },
   "dependencies": {
     "@agentclientprotocol/claude-agent-acp": "0.118.0",
