@@ -7,6 +7,18 @@
 | `src/` | 章ごとの小さなクライアント（第3章〜第6章） |
 | `pdf-review/` | 第7章の PDF レビューツール |
 
+## 必要なもの
+
+| もの | 使うところ | 入れ方 |
+| --- | --- | --- |
+| Node.js 22 以上（npm、npx を含む） | すべて | https://nodejs.org/ |
+| Claude Code へのログイン | すべて（決まりのエージェントの Claude のアダプタが使う） | `claude` を起動してログイン。ほかのエージェントを使うときは、環境変数 `ACP_AGENT` に起動するコマンドを入れる（例：`ACP_AGENT="gemini --acp"`） |
+| [Typst](https://github.com/typst/typst) | `pdf-review/`（原稿を PDF に組む） | `brew install typst` など |
+| フォント Hiragino Mincho ProN | `pdf-review/`（原稿の `main.typ` が使う） | macOS には入っている。ほかの OS では、`main.typ` の `font` を手元にあるフォントに変える |
+| ポート 4600 が空いていること | `pdf-review/`（http://localhost:4600） | 使われているときは `PORT=4601` のように変える |
+
+npm の依存（ACP の SDK、Claude のアダプタ、pdf.js、tsx、TypeScript）は、`npm ci` で入ります。
+
 ## 動かし方
 
 ```
@@ -16,7 +28,7 @@ npx tsx src/minimal-client.ts   # Claude のアダプタにつなぐ（Claude Co
 npx tsx pdf-review/server.ts    # PDF レビューツール（http://localhost:4600）
 ```
 
-PDF レビューツールには、npm の依存のほかに [Typst](https://github.com/typst/typst) と、原稿の `main.typ` が使うフォント（Hiragino Mincho ProN）が要ります。揃っているかは次で確かめられます。
+上の「必要なもの」が揃っているかは、次で確かめられます。
 
 ```
 npm run doctor                  # Node.js、依存、typst、フォント、原稿が組めるか、ポート
