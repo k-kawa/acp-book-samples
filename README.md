@@ -1,6 +1,6 @@
 # acp-book-samples
 
-『ACP で自作アプリにコーディングエージェントを組み込む本 TypeScript で Claude Code・Codex・Gemini CLI を動かす Agent Client Protocol 入門』（川崎 孝平）のサンプルのコードです。TypeScript で書いてあり、Node.js で動きます。
+『ACP で自作アプリにコーディングエージェントを組み込む本 TypeScript で Claude Code・Codex・Antigravity CLI を動かす Agent Client Protocol 入門』（川崎 孝平）のサンプルのコードです。TypeScript で書いてあり、Node.js で動きます。
 
 本に載せているコードは、このリポジトリから抜粋しています。
 
