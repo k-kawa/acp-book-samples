@@ -1,5 +1,5 @@
 // 章のサンプルで使い回す、エージェントの起動。
-// 起動するコマンドは環境変数 ACP_AGENT で変えられる（例：ACP_AGENT="gemini --acp"）。
+// 起動するコマンドは環境変数 ACP_AGENT で変えられる（例：ACP_AGENT="agy acp"）。
 // #region agent
 import { spawn, type ChildProcess } from "node:child_process";
 import { Readable, Writable } from "node:stream";
